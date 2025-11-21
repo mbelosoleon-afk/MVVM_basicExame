@@ -1,6 +1,8 @@
 package com.dam.mvvm_basic
 
 import android.util.Log
+import androidx.compose.ui.text.toLowerCase
+import androidx.compose.ui.text.toUpperCase
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
@@ -57,14 +59,14 @@ class MyViewModel(): ViewModel() {
             estadoActual.value = Estados.INICIO
             Log.d(TAG_LOG, "GANAMOS - Estado: ${estadoActual.value}")
             //lanzamos estados auxiliares en paralelo
-            estadosAuxiliares("Ganador")
+            estadosAuxiliares2("Ganador")
             true
         } else {
             Log.d(TAG_LOG, "no es correcto")
             estadoActual.value = Estados.ADIVINANDO
             Log.d(TAG_LOG, "otro intento - Estado: ${estadoActual.value}")
             //lanzamos estados auxiliares en paralelo
-            estadosAuxiliares("Fallo")
+            estadosAuxiliares2("Fallo")
             false
         }
     }
@@ -74,19 +76,34 @@ class MyViewModel(): ViewModel() {
      */
     fun estadosAuxiliares(msg: String = "") {
         viewModelScope.launch {
-            // inicializamos estado auxiliar
-            // los recorremos
             var estadoAux = EstadosAuxiliares.AUX1
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
             Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
             delay(1500)
             estadoAux = EstadosAuxiliares.AUX2
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+            Log.d(TAG_LOG, "mensaje (corutina): ${msg.toLowerCase()}")
             delay(1500)
             estadoAux = EstadosAuxiliares.AUX3
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+            Log.d(TAG_LOG, "mensaje (corutina): ${msg.toUpperCase()}")
+            delay(1500)
+        }
+    }
+
+    fun estadosAuxiliares2(msg: String = "") {
+        viewModelScope.launch {
+            var estadoAux = EstadosAuxiliares2.AUX1
+            Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
+            Log.d(TAG_LOG, "mensaje2 (corutina): ${msg}")
+            delay(1500)
+            estadoAux = EstadosAuxiliares2.AUX2
+            Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
+            Log.d(TAG_LOG, "mensaje2 (corutina): ${msg.toLowerCase()}")
+            delay(1500)
+            estadoAux = EstadosAuxiliares2.AUX3
+            Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
+            Log.d(TAG_LOG, "mensaje2 (corutina): ${msg.toUpperCase()}")
             delay(1500)
         }
     }

@@ -46,3 +46,9 @@ enum class EstadosAuxiliares(val txt: String) {
     AUX2(txt = "aux2"),
     AUX3(txt = "aux3"),
 }
+
+enum class EstadosAuxiliares2(MyViewModel: ()-> Unit){
+    AUX1({ MyViewModel().estadosAuxiliares2("Mensaje") }),
+    AUX2({ MyViewModel().estadosAuxiliares2("Mensaje") }),
+    AUX3({ MyViewModel().estadosAuxiliares2("Mensaje") }),
+}
