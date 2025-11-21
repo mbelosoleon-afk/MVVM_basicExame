@@ -1,6 +1,7 @@
 package com.dam.mvvm_basic
 
 import android.util.Log
+import androidx.compose.material3.ElevatedSuggestionChip
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
@@ -88,6 +89,44 @@ class MyViewModel(): ViewModel() {
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
             Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
             delay(1500)
+        }
+    }
+    var estadoAux = MutableStateFlow(EstadosAuxiliares.AUX1)
+    val numerocuentaAtras = MutableStateFlow<Int>(5)
+    fun cuentaAtras(numero: Int){
+        estadoActual.value = Estados.ADIVINANDO
+        Log.d("Cuenta atras","$numero")
+        viewModelScope.launch {
+            while(numerocuentaAtras.value > 0){
+                numerocuentaAtras.value -= 1
+                delay(200*numero.toLong())
+                cambiarEstadoAUX()
+                Log.d("EstadosAUX cuenta atras","$estadoAux")
+                if(numerocuentaAtras.value == 1 && comprobar(_numbers.value) == false){
+                    estadoActual.value = Estados.INICIO
+                }
+            }
+            regresarCuentaAtras()
+        }
+    }
+
+    fun regresarCuentaAtras(){
+        if(numerocuentaAtras.value == 0){
+            numerocuentaAtras.value = 5
+        }
+    }
+
+    fun cambiarEstadoAUX(){
+        if(numerocuentaAtras.value == 5){
+            estadoAux.value = EstadosAuxiliares.AUX1
+        }else if(numerocuentaAtras.value == 4){
+            estadoAux.value = EstadosAuxiliares.AUX2
+        }else if(numerocuentaAtras.value == 3){
+            estadoAux.value = EstadosAuxiliares.AUX3
+        }else if(numerocuentaAtras.value == 2){
+            estadoAux.value = EstadosAuxiliares.AUX4
+        }else if(numerocuentaAtras.value == 2){
+            estadoAux.value = EstadosAuxiliares.AUX5
         }
     }
 }
